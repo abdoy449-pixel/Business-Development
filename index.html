@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0706" />
+  <title>Bingoo Integrated Solutions — BTL Business Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-bg-stripes"></div>
+    <div class="login-top-bar">
+      <div class="login-brand-mini">
+        <img src="assets/logo.svg" alt="Bingoo Integrated Solutions" class="logo-img-sm" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+        <span class="logo-fallback" style="display:none;"><strong class="logo-b">B</strong> BINGOO</span>
+      </div>
+      <button id="login-lang-btn" class="pill ghost sm lang-toggle-btn" type="button" aria-label="Switch Language">
+        <span class="lang-icon">🌐</span>
+        <span class="lang-label">EN</span>
+      </button>
+    </div>
+
+    <div class="login-container">
+      <div class="login-hero">
+        <div class="login-emblem-wrap" aria-hidden="true">
+          <div class="emblem-glow"></div>
+          <img src="assets/logo.svg" alt="Bingoo Logo" class="login-logo-hero" onerror="this.style.display='none'" />
+          <div class="hero-stat-bubbles">
+            <span class="stat-bubble filled">2019</span>
+            <span class="stat-bubble outline">40+</span>
+            <span class="stat-bubble dark">BTL</span>
+          </div>
+        </div>
+        <h1 class="login-headline" data-i18n="login.headline">Your brand is the hero. We build the stage<span class="dot">.</span></h1>
+        <p class="login-sub" data-i18n="login.subtitle">منصة إدارة البيزنيس ومتابعة العملاء لشركة بينجو — تحليلات لحظية لأداء الفريق وتنبيهات ذكية لمواعيد التواصل.</p>
+        <div class="login-offices">
+          <span data-i18n="login.offices">الإسكندرية · القاهرة · أسيوط</span>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-header">
+          <span class="micro-label" data-i18n="login.eyebrow">BINGOO CRM PORTAL</span>
+          <h2 data-i18n="login.title">تسجيل الدخول<span class="dot">.</span></h2>
+          <p class="muted" data-i18n="login.desc">أدخل بيانات الدخول للوصول إلى لوحة الإدارة ومتابعة أداء مايكل وإيمان.</p>
+        </div>
+
+        <form id="login-form" autocomplete="off">
+          <div class="field">
+            <label for="login-user" data-i18n="login.usernameLabel">اسم المستخدم</label>
+            <input type="text" id="login-user" name="username" required placeholder="1234" data-i18n-placeholder="login.usernamePlaceholder" />
+          </div>
+          <div class="field">
+            <label for="login-pass" data-i18n="login.passwordLabel">كلمة المرور</label>
+            <div class="pass-wrap">
+              <input type="password" id="login-pass" name="password" required placeholder="1234" data-i18n-placeholder="login.passwordPlaceholder" />
+              <button type="button" id="toggle-pass-btn" class="pass-eye" aria-label="Show password">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="login-remember" checked />
+              <span data-i18n="login.remember">تذكر تسجيل الدخول</span>
+            </label>
+          </div>
+
+          <div id="login-error" class="login-error" hidden></div>
+
+          <button type="submit" class="pill primary full" data-i18n="login.submit">دخول إلى الداش بورد</button>
+
+          <div class="login-hint">
+            <span class="dot-inline"></span>
+            <span data-i18n="login.hint">بيانات الدخول الافتراضية: المستخدم <code>1234</code> / الباسورد <code>1234</code></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APP ================= -->
+  <div id="app-shell" class="app-shell" hidden>
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="#owner" class="brand-lockup" id="brand-home-link">
+          <img src="assets/logo.svg" alt="Bingoo Integrated Solutions" class="logo-img" />
+        </a>
+        <div class="topbar-divider"></div>
+        <div class="topbar-title-group">
+          <span class="micro-label" data-i18n="app.eyebrow">BTL BUSINESS HUB</span>
+          <div class="sync-pill" id="sync-status-pill" title="Data source status">
+            <span class="sync-dot"></span>
+            <span id="sync-status-text">—</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-tabs" role="tablist" aria-label="Dashboard Sections">
+        <button class="tab-btn active" role="tab" data-tab="owner" aria-selected="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+          <span data-i18n="tabs.owner">صاحب الشركة</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="eman" aria-selected="false">
+          <span class="rep-avatar eman">E</span>
+          <span data-i18n="tabs.eman">أداء إيمان</span>
+          <span class="tab-count" id="tab-count-eman">0</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="michael" aria-selected="false">
+          <span class="rep-avatar michael">M</span>
+          <span data-i18n="tabs.michael">أداء مايكل</span>
+          <span class="tab-count" id="tab-count-michael">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-open-alerts" class="icon-btn has-badge" type="button" data-i18n-title="actions.alerts" title="التنبيهات">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="badge-dot" id="alerts-badge">0</span>
+        </button>
+
+        <button id="btn-open-sync" class="pill ghost sm" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="hide-sm" data-i18n="actions.syncData">تحديث البيانات</span>
+        </button>
+
+        <button id="btn-lang-toggle" class="pill ghost sm lang-toggle-btn" type="button" title="Switch language">
+          <span class="lang-icon">🌐</span>
+          <span class="lang-label">EN</span>
+        </button>
+
+        <button id="btn-open-settings" class="icon-btn" type="button" data-i18n-title="actions.settings" title="الإعدادات">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+
+        <button id="btn-logout" class="icon-btn danger-hover" type="button" data-i18n-title="actions.logout" title="تسجيل الخروج">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Tab Bar -->
+    <div class="mobile-tabs">
+      <button class="tab-btn active" data-tab="owner" data-i18n="tabs.ownerShort">الإدارة</button>
+      <button class="tab-btn" data-tab="eman" data-i18n="tabs.emanShort">إيمان</button>
+      <button class="tab-btn" data-tab="michael" data-i18n="tabs.michaelShort">مايكل</button>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+
+      <!-- Page Header Banner -->
+      <section class="page-hero">
+        <div class="page-hero-text">
+          <span class="micro-label" id="hero-eyebrow">EXECUTIVE OVERVIEW</span>
+          <h1 id="hero-title">ملخص أداء الشركة<span class="dot">.</span></h1>
+          <p id="hero-subtitle" class="muted">متابعة شاملة ومقارنة مباشرة لأداء إيمان ومايكل وحالة الفرص البيعية لشركة بينجو.</p>
+        </div>
+        <div class="page-hero-actions">
+          <div class="today-chip">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="today-date-display">2026-12-31</span>
+          </div>
+          <button id="btn-export-excel" class="pill ghost sm" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="actions.exportExcel">تصدير Excel</span>
+          </button>
+          <button id="btn-add-lead" class="pill primary sm" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="actions.addLead">إضافة عميل</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- KPI Cards Grid -->
+      <section id="kpi-grid" class="kpi-grid"></section>
+
+      <!-- Urgent Alerts Strip -->
+      <section id="alerts-strip" class="alerts-strip"></section>
+
+      <!-- Smart Executive Summary -->
+      <section id="executive-summary" class="summary-section"></section>
+
+      <!-- ================= OWNER COMPARISON SECTION ================= -->
+      <section id="owner-comparison" class="section-block">
+        <div class="rep-compare-grid" id="rep-compare-cards"></div>
+      </section>
+
+      <!-- Charts Grid -->
+      <section id="charts-section" class="charts-grid"></section>
+
+      <!-- ================= FOLLOW-UP TABLE SECTION ================= -->
+      <section class="table-section surface-card">
+        <div class="table-header-bar">
+          <div>
+            <span class="micro-label" data-i18n="table.eyebrow">CLIENT PIPELINE</span>
+            <h2 id="table-title">سجل متابعة العملاء<span class="dot">.</span></h2>
+          </div>
+          <div class="table-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="search-input" placeholder="ابحث باسم العميل، الشركة، الهاتف، أو الإيميل..." data-i18n-placeholder="table.searchPlaceholder" />
+            </div>
+
+            <select id="filter-status" class="filter-select" aria-label="Filter by Status"></select>
+            <select id="filter-method" class="filter-select" aria-label="Filter by Method"></select>
+            <select id="filter-due" class="filter-select" aria-label="Filter by Due Date"></select>
+            <select id="filter-rep" class="filter-select" aria-label="Filter by Rep"></select>
+
+            <button id="btn-clear-filters" class="pill ghost xs" type="button" hidden data-i18n="table.clearFilters">مسح الفلاتر</button>
+          </div>
+        </div>
+
+        <div class="table-meta-bar">
+          <span id="table-showing-count" class="muted"></span>
+          <div class="quick-filter-chips" id="quick-due-chips"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="leads-table">
+            <thead>
+              <tr id="leads-table-head"></tr>
+            </thead>
+            <tbody id="leads-table-body"></tbody>
+          </table>
+          <div id="table-empty" class="table-empty" hidden>
+            <p data-i18n="table.empty">لا توجد نتائج مطابقة للفلاتر الحالية.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-left">
+          <span class="dot-inline"></span>
+          <span>Bingoo Integrated Solutions · BTL Business Dashboard</span>
+        </div>
+        <div class="footer-right">
+          <a href="https://bingoo-is.com/" target="_blank" rel="noopener">bingoo-is.com ↗</a>
+          <span>·</span>
+          <a href="mailto:info@bingoo-is.com">info@bingoo-is.com</a>
+          <span>·</span>
+          <a href="https://wa.me/201101677977" target="_blank" rel="noopener">+20 110 167 7977</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ================= ALERTS DRAWER ================= -->
+  <div id="alerts-drawer-overlay" class="drawer-overlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="alerts-drawer-title">
+      <div class="drawer-header">
+        <div>
+          <span class="micro-label" data-i18n="alerts.eyebrow">FOLLOW-UP REMINDERS</span>
+          <h3 id="alerts-drawer-title" data-i18n="alerts.title">تنبيهات التواصل<span class="dot">.</span></h3>
+        </div>
+        <button class="close-btn" data-close="alerts-drawer-overlay" aria-label="Close">×</button>
+      </div>
+      <div class="drawer-tabs" id="alerts-drawer-tabs">
+        <button class="mini-tab active" data-alert-filter="all" data-i18n="alerts.tabAll">الكل</button>
+        <button class="mini-tab" data-alert-filter="overdue" data-i18n="alerts.tabOverdue">متأخر</button>
+        <button class="mini-tab" data-alert-filter="soon" data-i18n="alerts.tabSoon">قريباً</button>
+        <button class="mini-tab" data-alert-filter="hot" data-i18n="alerts.tabHot">عملاء ساخنون</button>
+        <button class="mini-tab" data-alert-filter="quality" data-i18n="alerts.tabQuality">جودة البيانات</button>
+      </div>
+      <div id="alerts-drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- ================= DATA SYNC MODAL (EXCEL / GOOGLE SHEETS) ================= -->
+  <div id="sync-modal-overlay" class="modal-overlay" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span class="micro-label" data-i18n="sync.eyebrow">DATA SOURCES</span>
+          <h3 data-i18n="sync.title">تحديث وربط البيانات<span class="dot">.</span></h3>
+        </div>
+        <button class="close-btn" data-close="sync-modal-overlay" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="mini-tab active" data-sync-tab="excel" data-i18n="sync.tabExcel">رفع شيت إكسيل (.xlsx)</button>
+        <button class="mini-tab" data-sync-tab="gsheet" data-i18n="sync.tabGsheet">ربط جوجل شيت تلقائي</button>
+      </div>
+
+      <!-- Excel Upload Tab -->
+      <div id="sync-panel-excel" class="sync-panel">
+        <div class="dropzone" id="excel-dropzone">
+          <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" hidden />
+          <div class="dropzone-icon">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13l3 3 5-5"/></svg>
+          </div>
+          <h4 data-i18n="sync.dropTitle">اسحب ملف Excel هنا أو اضغط للاختيار</h4>
+          <p class="muted" data-i18n="sync.dropDesc">يدعم نفس هيكل الشيت الحالي بالتابات: <code>Eman - Follow Up</code> و <code>Michael - Follow Up</code> و <code>Reference Lists</code></p>
+          <button type="button" class="pill primary sm" id="btn-choose-excel" data-i18n="sync.chooseFile">اختيار ملف</button>
+        </div>
+
+        <div id="excel-preview" class="sync-feedback" hidden></div>
+
+        <div class="info-box">
+          <strong data-i18n="sync.excelNoteTitle">ملاحظة ذكية:</strong>
+          <span data-i18n="sync.excelNoteBody">يتم تنظيف أرقام الهواتف المصرية تلقائياً (إضافة الصفر)، واستخراج الإيميلات والهواتف المدمجة في نفس الخانة، واكتشاف التواريخ المتأخرة أو القيم الناقصة.</span>
+        </div>
+      </div>
+
+      <!-- Google Sheets Auto-Sync Tab -->
+      <div id="sync-panel-gsheet" class="sync-panel" hidden>
+        <p class="muted" data-i18n="sync.gsheetIntro">اربط رابط جوجل شيت مباشرة ليقوم الداش بورد بسحب آخر تحديثات تابات إيمان ومايكل تلقائياً بدون أي مفتاح API.</p>
+
+        <div class="field">
+          <label for="gsheet-url" data-i18n="sync.gsheetUrlLabel">رابط Google Sheet</label>
+          <input type="url" id="gsheet-url" placeholder="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="gsheet-eman-tab" data-i18n="sync.emanTabLabel">اسم تاب إيمان</label>
+            <input type="text" id="gsheet-eman-tab" value="Eman - Follow Up" />
+          </div>
+          <div class="field">
+            <label for="gsheet-michael-tab" data-i18n="sync.michaelTabLabel">اسم تاب مايكل</label>
+            <input type="text" id="gsheet-michael-tab" value="Michael - Follow Up" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="gsheet-interval" data-i18n="sync.intervalLabel">معدل التحديث التلقائي</label>
+            <select id="gsheet-interval" class="filter-select full">
+              <option value="0" data-i18n="sync.intOff">يدوي فقط</option>
+              <option value="60" data-i18n="sync.int1m">كل دقيقة</option>
+              <option value="300" selected data-i18n="sync.int5m">كل 5 دقائق</option>
+              <option value="900" data-i18n="sync.int15m">كل 15 دقيقة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gsheet-ref-tab" data-i18n="sync.refTabLabel">اسم تاب القوائم المرجعية (اختياري)</label>
+            <input type="text" id="gsheet-ref-tab" value="Reference Lists" />
+          </div>
+        </div>
+
+        <div id="gsheet-status" class="sync-feedback" hidden></div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="pill primary" id="btn-gsheet-sync-now" data-i18n="sync.connectSync">ربط ومزامنة الآن</button>
+          <button type="button" class="pill ghost" id="btn-gsheet-disconnect" data-i18n="sync.disconnect">إيقاف الربط</button>
+        </div>
+
+        <div class="info-box">
+          <strong data-i18n="sync.gsheetGuideTitle">خطوة مطلوبة في Google Sheets:</strong>
+          <ol class="guide-list">
+            <li data-i18n="sync.gsheetStep1">افتح الشيت واضغط <strong>Share (مشاركة)</strong> ثم اختر <strong>Anyone with the link → Viewer</strong>.</li>
+            <li data-i18n="sync.gsheetStep2">أو من قائمة File → Share → Publish to web.</li>
+            <li data-i18n="sync.gsheetStep3">الصق الرابط بالأعلى وتأكد من تطابق أسماء التابات ثم اضغط ربط ومزامنة.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADD / EDIT LEAD MODAL ================= -->
+  <div id="lead-modal-overlay" class="modal-overlay" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span class="micro-label" data-i18n="leadModal.eyebrow">CLIENT RECORD</span>
+          <h3 id="lead-modal-title">إضافة عميل جديد<span class="dot">.</span></h3>
+        </div>
+        <button class="close-btn" data-close="lead-modal-overlay" aria-label="Close">×</button>
+      </div>
+
+      <form id="lead-form">
+        <input type="hidden" id="lead-edit-id" />
+        <div class="form-row-2">
+          <div class="field">
+            <label for="lead-rep" data-i18n="leadModal.rep">المسؤول</label>
+            <select id="lead-rep" class="filter-select full" required>
+              <option value="eman">Eman (إيمان)</option>
+              <option value="michael">Michael (مايكل)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lead-status" data-i18n="leadModal.status">حالة العميل</label>
+            <select id="lead-status" class="filter-select full"></select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="lead-name" data-i18n="leadModal.name">اسم العميل *</label>
+            <input type="text" id="lead-name" required />
+          </div>
+          <div class="field">
+            <label for="lead-company" data-i18n="leadModal.company">الشركة *</label>
+            <input type="text" id="lead-company" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="lead-job" data-i18n="leadModal.jobTitle">المسمى الوظيفي</label>
+            <input type="text" id="lead-job" list="job-titles-list" />
+            <datalist id="job-titles-list"></datalist>
+          </div>
+          <div class="field">
+            <label for="lead-method" data-i18n="leadModal.method">طريقة التواصل</label>
+            <select id="lead-method" class="filter-select full"></select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="lead-contact" data-i18n="leadModal.contact">بيانات التواصل (هاتف / إيميل)</label>
+            <input type="text" id="lead-contact" placeholder="010xxxxxxxx / name@company.com" />
+          </div>
+          <div class="field">
+            <label for="lead-service" data-i18n="leadModal.service">الخدمة المطلوبة (BTL)</label>
+            <select id="lead-service" class="filter-select full"></select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="lead-start" data-i18n="leadModal.startDate">تاريخ البداية</label>
+            <input type="date" id="lead-start" />
+          </div>
+          <div class="field">
+            <label for="lead-next" data-i18n="leadModal.nextDate">موعد المتابعة القادمة</label>
+            <input type="date" id="lead-next" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="lead-linkedin" data-i18n="leadModal.linkedin">رابط LinkedIn (اختياري)</label>
+          <input type="url" id="lead-linkedin" placeholder="https://www.linkedin.com/in/..." />
+        </div>
+
+        <div class="field">
+          <label for="lead-notes" data-i18n="leadModal.notes">ملخص المتابعة والملاحظات</label>
+          <textarea id="lead-notes" rows="3"></textarea>
+        </div>
+
+        <div class="modal-actions-row space-between">
+          <button type="button" id="btn-delete-lead" class="pill danger-outline sm" hidden data-i18n="leadModal.delete">حذف العميل</button>
+          <div class="btn-group">
+            <button type="button" class="pill ghost sm" data-close="lead-modal-overlay" data-i18n="leadModal.cancel">إلغاء</button>
+            <button type="submit" class="pill primary sm" data-i18n="leadModal.save">حفظ التغييرات</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS MODAL ================= -->
+  <div id="settings-modal-overlay" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span class="micro-label" data-i18n="settings.eyebrow">PREFERENCES</span>
+          <h3 data-i18n="settings.title">إعدادات الداش بورد<span class="dot">.</span></h3>
+        </div>
+        <button class="close-btn" data-close="settings-modal-overlay" aria-label="Close">×</button>
+      </div>
+
+      <form id="settings-form">
+        <div class="settings-block">
+          <h4 data-i18n="settings.authHeading">تغيير بيانات الدخول</h4>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="set-username" data-i18n="login.usernameLabel">اسم المستخدم</label>
+              <input type="text" id="set-username" required />
+            </div>
+            <div class="field">
+              <label for="set-password" data-i18n="login.passwordLabel">كلمة المرور</label>
+              <input type="text" id="set-password" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-block">
+          <h4 data-i18n="settings.dateHeading">التاريخ المرجعي للتنبيهات</h4>
+          <p class="muted sm" data-i18n="settings.dateDesc">اتركه فارغاً لاستخدام تاريخ اليوم الفعلي تلقائياً، أو اختر تاريخاً لمعاينة تنبيهات يوم محدد (مثل 2027-01-03).</p>
+          <div class="form-row-2 align-end">
+            <div class="field">
+              <label for="set-ref-date" data-i18n="settings.refDateLabel">تاريخ المعاينة</label>
+              <input type="date" id="set-ref-date" />
+            </div>
+            <button type="button" id="btn-clear-ref-date" class="pill ghost sm" data-i18n="settings.useToday">استخدام اليوم الفعلي</button>
+          </div>
+        </div>
+
+        <div class="settings-block">
+          <h4 data-i18n="settings.dataHeading">إدارة البيانات المحلية</h4>
+          <button type="button" id="btn-reset-data" class="pill danger-outline sm" data-i18n="settings.resetData">استعادة بيانات الإكسيل الأصلية</button>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="submit" class="pill primary" data-i18n="settings.save">حفظ الإعدادات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
